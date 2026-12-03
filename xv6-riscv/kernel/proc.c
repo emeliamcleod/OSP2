@@ -116,10 +116,12 @@ allocproc(void)
 
   for (p = proc; p < &proc[NPROC]; p++) {
     acquire(&p->lock);
-    p->runtime = 0;  // Initialize runtime
-    p->stride = 1; //initialize stride to 1
-    p->pass = 0; //initialize pass to 0
+    
     if (p->state == UNUSED) {
+      //now initializing here
+      p->runtime = 0;  // Initialize runtime
+      p->stride = 1; //initialize stride to 1
+      p->pass = 0; //initialize pass to 0
       goto found;
     } else {
       release(&p->lock);
